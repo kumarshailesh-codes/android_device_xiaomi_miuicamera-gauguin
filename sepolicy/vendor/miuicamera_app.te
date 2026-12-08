@@ -12,7 +12,7 @@ binder_call(miuicamera_app, mediaserver)
 binder_call(miuicamera_app, mediacodec)
 
 hal_client_domain(miuicamera_app, hal_codec2)
-hal_client_domain(miuicamera_app, hal_graphics_allocator)
+typeattribute miuicamera_app hal_graphics_allocator_client;
 hal_client_domain(miuicamera_app, hal_misys)
 
 allow miuicamera_app {
