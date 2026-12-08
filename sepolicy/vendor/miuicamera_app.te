@@ -1,34 +1,10 @@
-type miuicamera_app, domain, coredomain;
-
-app_domain(miuicamera_app)
-net_domain(miuicamera_app)
-
-binder_use(miuicamera_app)
 hwbinder_use(miuicamera_app)
 binder_call(miuicamera_app, hal_camera_default)
-binder_call(miuicamera_app, cameraserver)
-binder_call(miuicamera_app, audioserver)
-binder_call(miuicamera_app, mediaserver)
 binder_call(miuicamera_app, mediacodec)
 
 hal_client_domain(miuicamera_app, hal_codec2)
-typeattribute miuicamera_app hal_graphics_allocator_client;
 hal_client_domain(miuicamera_app, hal_misys)
-
-allow miuicamera_app {
-    app_api_service
-    audioserver_service
-    cameraserver_service
-    mediaextractor_service
-    mediametrics_service
-    mediaserver_service
-    DisplayFeatureControl
-    miui_multi_display
-    perfshielder
-    ProcessManager
-}:service_manager find;
-
-dontaudit miuicamera_app radio_service:service_manager find;
+typeattribute miuicamera_app hal_graphics_allocator_client;
 
 allow miuicamera_app adsprpcd_file:dir { open read search };
 allow miuicamera_app vendor_xdsp_device:chr_file { ioctl open read write };
@@ -40,14 +16,8 @@ allow miuicamera_app {
     hal_graphics_mapper_hwservice
 }:hwservice_manager find;
 
-allow miuicamera_app privapp_data_file:dir create_dir_perms;
-allow miuicamera_app privapp_data_file:file { create_file_perms execute };
-allow miuicamera_app media_rw_data_file:dir create_dir_perms;
-allow miuicamera_app media_rw_data_file:file create_file_perms;
 allow miuicamera_app vendor_camera_data_file:dir { append map search r_dir_perms write };
 allow miuicamera_app vendor_camera_data_file:file { getattr open read };
-allow miuicamera_app proc_stat:file r_file_perms;
-allow miuicamera_app system_file:file { getattr open read };
 
 # Properties
 get_prop(miuicamera_app, vendor_audio_prop)

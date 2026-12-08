@@ -29,6 +29,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 BOARD_PRIVATE_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/private
 
+BOARD_PUBLIC_SEPOLICY_DIRS += \
+    $(MIUICAMERA_PATH)/sepolicy/public
+
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(MIUICAMERA_PATH)/configs/vintf/framework_compatibility_matrix.xml

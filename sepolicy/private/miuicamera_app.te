@@ -1,0 +1,31 @@
+typeattribute miuicamera_app coredomain;
+
+app_domain(miuicamera_app)
+net_domain(miuicamera_app)
+
+binder_use(miuicamera_app)
+binder_call(miuicamera_app, cameraserver)
+binder_call(miuicamera_app, audioserver)
+binder_call(miuicamera_app, mediaserver)
+
+allow miuicamera_app {
+    app_api_service
+    audioserver_service
+    cameraserver_service
+    mediaextractor_service
+    mediametrics_service
+    mediaserver_service
+    DisplayFeatureControl
+    miui_multi_display
+    perfshielder
+    ProcessManager
+}:service_manager find;
+
+dontaudit miuicamera_app radio_service:service_manager find;
+
+allow miuicamera_app privapp_data_file:dir create_dir_perms;
+allow miuicamera_app privapp_data_file:file { create_file_perms execute };
+allow miuicamera_app media_rw_data_file:dir create_dir_perms;
+allow miuicamera_app media_rw_data_file:file create_file_perms;
+allow miuicamera_app proc_stat:file r_file_perms;
+allow miuicamera_app system_file:file { getattr open read };
