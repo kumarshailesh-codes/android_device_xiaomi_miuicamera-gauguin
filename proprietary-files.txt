@@ -1,10 +1,13 @@
 # MiuiCamera Configs and Permissions
 product/etc/device_features/gauguin.xml:vendor/etc/device_features/gauguin.xml
+product/etc/device_features/gauguinin.xml:vendor/etc/device_features/gauguinin.xml
+product/etc/device_features/gauguinpro.xml:vendor/etc/device_features/gauguinpro.xml
+product/etc/device_features/gauguininpro.xml:vendor/etc/device_features/gauguininpro.xml
 system/etc/public.libraries-xiaomi.txt
 product/etc/sysconfig/xiaomi.xml
 
 # CameraX Extensions Frameworks
-system/framework/camerax-vendor-extensions.jar;BOOT_JAR
+system/framework/camerax-vendor-extensions.jar
 system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk
 
 # Sensors & Firmware

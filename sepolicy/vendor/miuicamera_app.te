@@ -1,10 +1,19 @@
-binder_use(miuicamera_app)
-binder_call(miuicamera_app, hal_camera_default)
-
 type miuicamera_app, domain, coredomain;
 
 app_domain(miuicamera_app)
 net_domain(miuicamera_app)
+
+binder_use(miuicamera_app)
+hwbinder_use(miuicamera_app)
+binder_call(miuicamera_app, hal_camera_default)
+binder_call(miuicamera_app, cameraserver)
+binder_call(miuicamera_app, audioserver)
+binder_call(miuicamera_app, mediaserver)
+binder_call(miuicamera_app, mediacodec)
+
+hal_client_domain(miuicamera_app, hal_codec2)
+hal_client_domain(miuicamera_app, hal_graphics_allocator)
+hal_client_domain(miuicamera_app, hal_misys)
 
 allow miuicamera_app {
     app_api_service
@@ -13,6 +22,10 @@ allow miuicamera_app {
     mediaextractor_service
     mediametrics_service
     mediaserver_service
+    DisplayFeatureControl
+    miui_multi_display
+    perfshielder
+    ProcessManager
 }:service_manager find;
 
 dontaudit miuicamera_app radio_service:service_manager find;
@@ -20,26 +33,27 @@ dontaudit miuicamera_app radio_service:service_manager find;
 allow miuicamera_app adsprpcd_file:dir { open read search };
 allow miuicamera_app vendor_xdsp_device:chr_file { ioctl open read write };
 allow miuicamera_app vendor_qdsp_device:chr_file { ioctl open read write };
-allow miuicamera_app vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager find;
-allow miuicamera_app hal_misys_hwservice:hwservice_manager find;
-allow miuicamera_app privapp_data_file:file execute;
+allow miuicamera_app {
+    vendor_hal_camerapostproc_xiaomi_hwservice
+    hal_misys_hwservice
+    hal_xiaomi_camera_hwservice
+    hal_graphics_mapper_hwservice
+}:hwservice_manager find;
+
+allow miuicamera_app privapp_data_file:dir create_dir_perms;
+allow miuicamera_app privapp_data_file:file { create_file_perms execute };
+allow miuicamera_app media_rw_data_file:dir create_dir_perms;
+allow miuicamera_app media_rw_data_file:file create_file_perms;
 allow miuicamera_app vendor_camera_data_file:dir { append map search r_dir_perms write };
 allow miuicamera_app vendor_camera_data_file:file { getattr open read };
+allow miuicamera_app proc_stat:file r_file_perms;
+allow miuicamera_app system_file:file { getattr open read };
 
 # Properties
 get_prop(miuicamera_app, vendor_audio_prop)
 get_prop(miuicamera_app, vendor_display_prop)
 get_prop(miuicamera_app, vendor_fingerprint_prop)
-
-# Allow the camera app to manage its internal storage (fixes EACCES mkdir)
-allow miuicamera_app privapp_data_file:dir create_dir_perms;
-allow miuicamera_app privapp_data_file:file create_file_perms;
-
-# Allow finding the main camera service
-allow miuicamera_app cameraserver_service:service_manager find;
-
-# Additional fix for Xiaomi post-processing crash in Enforcing
-allow miuicamera_app system_file:file { getattr open read };
-
-# Graphics Layer Mapping
-allow miuicamera_app hal_graphics_mapper_hwservice:hwservice_manager find;
+get_prop(miuicamera_app, vendor_camera_prop)
+get_prop(miuicamera_app, vendor_camera_sensor_prop)
+get_prop(miuicamera_app, vendor_display_type_prop)
+get_prop(miuicamera_app, vendor_us_proximity_prop)

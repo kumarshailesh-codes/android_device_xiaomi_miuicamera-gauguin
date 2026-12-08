@@ -9,9 +9,6 @@ include vendor/xiaomi/miuicamera-gauguin/BoardConfigVendor.mk
 
 MIUICAMERA_PATH := device/xiaomi/miuicamera-gauguin
 
-# Malloc
-MALLOC_SVELTE := true
-
 # Properties
 TARGET_SYSTEM_PROP += $(MIUICAMERA_PATH)/system.prop
 
@@ -31,10 +28,3 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 
 BOARD_PRIVATE_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/private
-
-# Camera Extensions permissions
-PRODUCT_COPY_FILES += \
-    $(MIUICAMERA_PATH)/configs/permissions/extensions/camerax-vendor-extensions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/camerax-vendor-extensions.xml
-# Permissions
-PRODUCT_COPY_FILES += \
-     $(call find-copy-subdir-files,*,$(MIUICAMERA_PATH)/configs/permissions/,$(TARGET_COPY_OUT_SYSTEM)/etc)
