@@ -1,18 +1,101 @@
-# These proprietary files are extracted from POCO X3 NFC (codenamed `surya`) MIUI V14.0.5.0.SJGEUXM, unless pinned
+# MiuiCamera Configs and Permissions
+product/etc/device_features/gauguin.xml:vendor/etc/device_features/gauguin.xml
+system/etc/public.libraries-xiaomi.txt
+product/etc/sysconfig/xiaomi.xml
 
-system/lib64/libdoc_photo.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libdoc_photo.so
-system/lib64/libdoc_photo_c++_shared.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libdoc_photo_c++_shared.so
-system/lib64/libgallery_arcsoft_dualcam_refocus.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libgallery_arcsoft_dualcam_refocus.so
-system/lib64/libgallery_arcsoft_portrait_lighting.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libgallery_arcsoft_portrait_lighting.so
-system/lib64/libgallery_arcsoft_portrait_lighting_c.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libgallery_arcsoft_portrait_lighting_c.so
-system/lib64/libgallery_mpbase.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libgallery_mpbase.so
+# CameraX Extensions Frameworks
+system/framework/camerax-vendor-extensions.jar;BOOT_JAR
+system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk
+
+# Sensors & Firmware
+vendor/bin/init.qcom.sensors.sh
+vendor/firmware/a619_gmu.bin
+
+# MiuiCamera Core Apps and Tools
+system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture,Camera2,Flash
+system/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk
+system/app/CameraTools/CameraTools.apk
+
+# System Libraries & Camera JNI Shims
+system_ext/lib64/libOpenCL_system.so
+system_ext/lib64/libcameraimpl.so:system/lib64/libcameraimpl.so;DISABLE_CHECKELF
+system/lib64/libopencl-camera.so
+system/lib64/libmisys_jni.so
+system/lib64/libcamera_algoup_jni.xiaomi.so
+system/lib64/libcamera_jpegutil_jni.xiaomi.so
+system/lib64/libcamera_mianode_jni.xiaomi.so
+system/lib64/libmqsas.so
+
+# Gallery & ExtraPhoto Processing Blobs
 system/lib64/libmibokeh_gallery.so;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libmibokeh_gallery.so
 system/lib64/librefocus.so;DISABLE_CHECKELF;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/librefocus.so
 system/lib64/librefocus_mibokeh.so;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/librefocus_mibokeh.so
-system/lib64/libcamera_algoup_jni.xiaomi.so
-system/lib64/libcamera_mianode_jni.xiaomi.so
-system/priv-app/MiuiExtraPhoto/MiuiExtraPhoto.apk
+system/lib64/libdoc_photo.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libdoc_photo.so
+system/lib64/libdoc_photo_c++_shared.so;FIX_SONAME;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libdoc_photo_c++_shared.so
+system/lib64/libgallery_block_sdk.so
+system/lib64/libMiuiGalleryNSGIF.so
 
-# Leica
-system/priv-app/MiuiCamera/MiuiCamera.apk;OVERRIDES=Aperture,Camera2,Flash|f5a8f3e046a04e5de4ca172cda0e23c55b9eaa17
-system/lib64/libcamera_jpegutil_jni.xiaomi.so|d159aebabed57516153a2d203d6104c80b4c1a95
+# Proprietary Algorithms (ArcSoft / Portrait / Inpaint)
+system/lib64/libgallery_arcsoft_dualcam_refocus.so:system/lib64/libarcsoft_dualcam_refocus.so;SYMLINK=system/priv-app/MiuiExtraPhoto/lib/arm64/libarcsoft_dualcam_refocus.so
+system/lib64/libarcsoft_single_chart_calibration.so
+system/lib64/libmiuiblursdk.so
+system/lib64/libselection.so
+system/lib64/libXmStreamingSDK.so
+system/lib64/libinpaint.so
+system/lib64/libinpaint_jni.so
+system/lib64/libnexcralbody_mc_jb.so
+system/lib64/libnexeditorsdk.so
+system/lib64/libnexralbody_audio.so
+system/lib64/libsqliteX.so
+system/lib64/libvis.so
+system/lib64/libwrapnexflaccalbody.so
+system/lib64/libwrapnexpcmcalbody.so
+
+# Camera Post-Processing Services
+# vendor/lib/vendor.qti.hardware.camera.postproc@1.0-service-impl.so
+# vendor/lib/vendor.qti.hardware.camera.postproc@1.0.so
+# vendor/lib64/libvidhance.so
+# vendor/lib64/camera/components/com.vidhance.node.eis.so
+# vendor/lib64/camera/components/com.vidhance.stats.aec_dmbr.so
+
+# MiSys Interface Stack (Required for HW State / Thermal checks)
+vendor/lib64/libcheckpid.so
+vendor/lib64/liblogwrap_vendor.so
+system/lib64/vendor.xiaomi.hardware.misys@1.0.so;MODULE_SUFFIX=_system
+system/lib64/vendor.xiaomi.hardware.misys@2.0.so;MODULE_SUFFIX=_system
+system/lib64/vendor.xiaomi.hardware.misys@3.0.so;MODULE_SUFFIX=_system
+system/lib64/vendor.xiaomi.hardware.misys@4.0.so;MODULE_SUFFIX=_system
+vendor/lib64/vendor.xiaomi.hardware.misys@1.0.so
+vendor/lib64/vendor.xiaomi.hardware.misys@2.0.so
+vendor/lib64/vendor.xiaomi.hardware.misys@3.0.so
+vendor/lib64/vendor.xiaomi.hardware.misys@4.0.so
+vendor/etc/init/vendor.xiaomi.hardware.misys@1.0-service.rc
+vendor/etc/init/vendor.xiaomi.hardware.misys@2.0-service.rc
+vendor/etc/init/vendor.xiaomi.hardware.misys@3.0-service.rc
+vendor/etc/init/vendor.xiaomi.hardware.misys@4.0-service.rc
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys@1.0.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys@2.0.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys@3.0.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys@4.0.xml
+vendor/lib64/hw/vendor.xiaomi.hardware.misys@1.0-impl.so
+vendor/lib64/hw/vendor.xiaomi.hardware.misys@2.0-impl.so
+vendor/lib64/hw/vendor.xiaomi.hardware.misys@3.0-impl.so
+vendor/lib64/hw/vendor.xiaomi.hardware.misys@4.0-impl.so
+vendor/bin/hw/vendor.xiaomi.hardware.misys@1.0-service
+vendor/bin/hw/vendor.xiaomi.hardware.misys@2.0-service
+vendor/bin/hw/vendor.xiaomi.hardware.misys@3.0-service
+vendor/bin/hw/vendor.xiaomi.hardware.misys@4.0-service
+
+# Camera LUT Filters
+vendor/etc/camera/102_SummerDay.png
+vendor/etc/camera/103_Fantasy.png
+vendor/etc/camera/104_Meet.png
+vendor/etc/camera/105_WindSing.png
+vendor/etc/camera/106_Lost.png
+vendor/etc/camera/107_Central.png
+vendor/etc/camera/108_NorthernEurope.png
+vendor/etc/camera/109_Rome.png
+vendor/etc/camera/110_BlackGold.png
+vendor/etc/camera/111_GreenOrange.png
+vendor/etc/camera/112_CyberPunk.png
+vendor/etc/camera/113_BlackIce.png

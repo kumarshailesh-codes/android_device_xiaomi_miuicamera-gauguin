@@ -5,12 +5,9 @@
 #
 
 # Inherit from the proprietary version
-include vendor/xiaomi/miuicamera-surya/BoardConfigVendor.mk
+include vendor/xiaomi/miuicamera-gauguin/BoardConfigVendor.mk
 
-MIUICAMERA_PATH := device/xiaomi/miuicamera-surya
-
-# Malloc
-MALLOC_SVELTE := true
+MIUICAMERA_PATH := device/xiaomi/miuicamera-gauguin
 
 # Properties
 TARGET_SYSTEM_PROP += $(MIUICAMERA_PATH)/system.prop
@@ -18,3 +15,8 @@ TARGET_SYSTEM_PROP += $(MIUICAMERA_PATH)/system.prop
 # Sepolicy
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/vendor
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    $(MIUICAMERA_PATH)/configs/permissions/extensions/camerax-vendor-extensions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/camerax-vendor-extensions.xml \
+    $(call find-copy-subdir-files,*,$(MIUICAMERA_PATH)/configs/permissions/,$(TARGET_COPY_OUT_SYSTEM)/etc)

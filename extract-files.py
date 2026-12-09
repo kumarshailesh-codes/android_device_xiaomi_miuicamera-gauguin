@@ -18,22 +18,26 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/xiaomi/miuicamera-surya',
-    'vendor/xiaomi/surya',
+    'device/xiaomi/miuicamera-gauguin',
+    'vendor/xiaomi/gauguin',
 ]
-
 
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
 }
 
 blob_fixups: blob_fixups_user_type = {
-    ('system/lib64/libcamera_algoup_jni.xiaomi.so', 'system/lib64/libcamera_mianode_jni.xiaomi.so'): blob_fixup()
+    # Libgui shim and binary crash fixes in MiuiCamera
+    'system/lib64/libcamera_algoup_jni.xiaomi.so': blob_fixup()
+        .add_needed('libgui_shim_miuicamera.so')
+        .sig_replace('08 AD 40 F9', '08 A9 40 F9'),
+    'system/lib64/libcamera_mianode_jni.xiaomi.so': blob_fixup()
         .add_needed('libgui_shim_miuicamera.so'),
-}  # fmt: skip
+
+} # fmt: skip
 
 module = ExtractUtilsModule(
-    'miuicamera-surya',
+    'miuicamera-gauguin',
     'xiaomi',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
