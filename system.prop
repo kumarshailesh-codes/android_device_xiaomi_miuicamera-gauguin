@@ -37,10 +37,10 @@ persist.vendor.camera.eis.enable=0
 persist.camera.is_type=0
 persist.vendor.camera.is_type=0
 
-# Disable bad vendor parallel session pipelines that freeze video modes
-persist.vendor.camera.algo.enable=0
-persist.vendor.camera.mialgo.caps=0
-persist.vendor.camera.parallel.disable=1
+# Enable Xiaomi AlgoUp parallel session pipeline for full-res Photo & 108MP
+persist.vendor.camera.algo.enable=1
+persist.vendor.camera.mialgo.caps=1
+persist.vendor.camera.parallel.disable=0
 
 # Kill TikTok/Mimoji tracking telemetry causing short video feature crashes
 persist.vendor.camera.shortvideo.cn=0
