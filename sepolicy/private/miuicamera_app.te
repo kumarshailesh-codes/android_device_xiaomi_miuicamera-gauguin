@@ -29,3 +29,4 @@ allow miuicamera_app media_rw_data_file:dir create_dir_perms;
 allow miuicamera_app media_rw_data_file:file create_file_perms;
 allow miuicamera_app proc_stat:file r_file_perms;
 allow miuicamera_app system_file:file { getattr open read };
+get_prop(miuicamera_app, qemu_hw_prop)
