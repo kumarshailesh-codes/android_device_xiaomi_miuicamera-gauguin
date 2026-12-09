@@ -16,18 +16,21 @@ TARGET_SYSTEM_PROP += $(MIUICAMERA_PATH)/system.prop
 BOARD_VENDOR_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/misys/vendor
 
-BOARD_PRIVATE_SEPOLICY_DIRS += \
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/misys/private
 
-BOARD_PUBLIC_SEPOLICY_DIRS += \
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/misys/public
 
 # Sepolicy Camera
 BOARD_VENDOR_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/vendor
 
-BOARD_PRIVATE_SEPOLICY_DIRS += \
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
     $(MIUICAMERA_PATH)/sepolicy/private
+
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
+    $(MIUICAMERA_PATH)/sepolicy/public
 
 # Camera Extensions permissions
 PRODUCT_COPY_FILES += \
