@@ -20,3 +20,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(MIUICAMERA_PATH)/sepolicy/vendor
 PRODUCT_COPY_FILES += \
     $(MIUICAMERA_PATH)/configs/permissions/extensions/camerax-vendor-extensions.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/camerax-vendor-extensions.xml \
     $(call find-copy-subdir-files,*,$(MIUICAMERA_PATH)/configs/permissions/,$(TARGET_COPY_OUT_SYSTEM)/etc)
+
+# VINTF
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    $(MIUICAMERA_PATH)/configs/vintf/framework_compatibility_matrix.xml
