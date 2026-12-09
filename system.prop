@@ -7,17 +7,29 @@ persist.vendor.camera.privapp.list=com.android.camera
 # Camera HAL identification
 ro.hardware.camera=xiaomi
 
-# Stock MIUI 14 version for A12 MiuiCamera APK
-ro.miui.ui.version.code=14
-ro.miui.ui.version.name=V140
+# HyperOS version spoof for patched MiuiCamera
+ro.miui.ui.version.code=816
+ro.miui.ui.version.name=V816
 ro.miui.notch=1
 ro.miui.build.region=in
 ro.boot.camera.config=_pro
 
-# Enable advanced features & EIS
+# Enable advanced features
 persist.vendor.camera.enableAdvanceFeatures=0x3E7
-persist.camera.eis.enable=1
-persist.vendor.camera.eis.enable=1
+
+# Disable Vidhance/EIS and parallel algo session path (pre-42c68f6 working baseline)
+persist.camera.eis.enable=0
+persist.vendor.camera.eis.enable=0
+persist.camera.is_type=0
+persist.vendor.camera.is_type=0
+persist.vendor.camera.algo.enable=0
+persist.vendor.camera.mialgo.caps=0
+persist.vendor.camera.parallel.disable=1
+
+# Disable unused short-video/vlog/mimoji telemetry paths
+persist.vendor.camera.shortvideo.cn=0
+persist.vendor.camera.vlog.disable=1
+persist.vendor.camera.mimoji.cache=0
 
 # Codec rank (C2 stays primary via gauguin system.prop debug.stagefright.ccodec=4)
 debug.stagefright.omx_default_rank=0
