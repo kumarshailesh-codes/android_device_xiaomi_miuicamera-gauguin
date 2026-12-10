@@ -4,4 +4,3 @@ allow platform_app {
     perfshielder
     ProcessManager
 }:service_manager find;
-dontaudit platform_app_36 miui_multi_display:service_manager find;
