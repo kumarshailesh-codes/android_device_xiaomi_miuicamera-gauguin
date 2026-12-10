@@ -62,3 +62,6 @@ binder_call(platform_app_36, hal_misys_default)
 get_prop(platform_app_36, vendor_us_proximity_prop)
 get_prop(platform_app_36, vendor_display_type_prop)
 allow platform_app_36 app_data_file:file execute;
+allow platform_app_36 proc_stat:file read;
+get_prop(platform_app_36, vendor_audio_prop)
+get_prop(platform_app_36, vendor_display_prop)

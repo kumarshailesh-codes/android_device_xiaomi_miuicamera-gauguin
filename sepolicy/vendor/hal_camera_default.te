@@ -88,3 +88,4 @@ attribute vendor_hal_cameraperf_server;
 
 hal_server_domain(hal_camera_default, vendor_hal_cameraperf)
 
+dontaudit hal_camera_default zygote_config_prop:file read;
